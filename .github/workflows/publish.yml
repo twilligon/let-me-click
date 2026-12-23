@@ -8,6 +8,12 @@ on:
 jobs:
   firefox:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        extension:
+          - let-me-right-click
+          - let-me-select
     steps:
       - uses: actions/checkout@v7
 
@@ -17,18 +23,26 @@ jobs:
         run: >
           npx --yes web-ext sign
           --channel listed
-          --source-dir native-context-menu
+          --source-dir ${{ matrix.extension }}
           --artifacts-dir "$RUNNER_TEMP"
 
   chrome:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - extension: let-me-right-click
+            id: CWS_RIGHT_CLICK_EXTENSION_ID
+          - extension: let-me-select
+            id: CWS_SELECT_EXTENSION_ID
     steps:
       - uses: actions/checkout@v7
 
       - env:
-          EXTENSION_ID: ${{ secrets.CWS_EXTENSION_ID }}
+          EXTENSION_ID: ${{ secrets[matrix.id] }}
           PUBLISHER_ID: ${{ secrets.CWS_PUBLISHER_ID }}
           CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
           CLIENT_SECRET: ${{ secrets.CWS_CLIENT_SECRET }}
           REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}
-        run: npx --yes chrome-webstore-upload-cli@4 --source native-context-menu
+        run: npx --yes chrome-webstore-upload-cli@4 --source ${{ matrix.extension }}

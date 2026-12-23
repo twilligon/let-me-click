@@ -1,0 +1,8 @@
+{
+  "extension_name": {
+    "message": "Let Me Select"
+  },
+  "extension_description": {
+    "message": "Stop sites from popping up menus when you select text"
+  }
+}

@@ -1,9 +1,18 @@
-# ![Native Context Menu icon](native-context-menu/assets/icon32.png) Native Context Menu
+# let-me-click
 
-Stop sites from replacing the right-click menu with their own. It's [one line of code](native-context-menu/onload.js).
+Two tiny extensions to stop sites from getting in the way of your mouse.
+
+## ![Let Me Right-Click icon](let-me-right-click/assets/icon32.png) Let Me Right-Click
+
+Stop sites from replacing the right-click menu with their own.
+
+## ![Let Me Select icon](let-me-select/assets/icon32.png) Let Me Select
+
+Stop sites from popping up their own menus when you select text.
+
+# Install
 
 No Web Store, sorry. Clone/download, Extensions > Load Unpacked.
-Details > Site access to choose which sites it runs on (all of them by default).
 
 # License
 
